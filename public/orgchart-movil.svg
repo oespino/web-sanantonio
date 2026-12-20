@@ -1,6 +1,6 @@
 <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 425" width="300" height="425" font-family="Helvetica, Arial, sans-serif">
   <!-- Vertical version of orgchart.svg for narrow screens (same content and style). -->
-  <g fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round">
+  <g fill="none" stroke="#215732" stroke-width="2" stroke-linecap="round">
     <!-- PROPIETARIOS frame -->
     <rect x="10" y="10" width="280" height="283" rx="32"/>
     <!-- Adán Espino Santana (representante) -->
@@ -14,7 +14,7 @@
     <!-- EMPLEADOS -->
     <rect x="50" y="343" width="200" height="72" rx="20"/>
   </g>
-  <g fill="#166534" text-anchor="middle">
+  <g fill="#215732" text-anchor="middle">
     <text x="150" y="50" font-size="30">PROPIETARIOS</text>
     <text x="150" y="101.4" font-size="20">Adán Espino Santana</text>
     <text x="150" y="130.4" font-size="20">Comunero</text>

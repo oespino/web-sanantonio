@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import { siteConfig } from "./site";
 
-// Image used when a page is shared (Open Graph / Twitter). It is the 150x150
-// app icon for now; when a 1200x630 image is available, replace it here and
-// switch `twitterCard` to "summary_large_image".
+// Image used when a page is shared (Open Graph / Twitter). The logo is centered
+// so it survives the square crop some apps (e.g. WhatsApp) apply.
 export const shareImage = {
-	url: "/apple-touch-icon.png",
-	width: 150,
-	height: 150,
+	url: "/compartir.jpg",
+	width: 1200,
+	height: 630,
 	alt: siteConfig.name,
 };
 
-export const twitterCard = "summary";
+export const twitterCard = "summary_large_image";
 
 type PageMetadataInput = {
 	/** Page title without the site name. Omit it to use the default (home) title. */

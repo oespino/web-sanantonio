@@ -58,7 +58,7 @@ export const localBusinessJsonLd = {
 	name: siteConfig.name,
 	url: `${siteConfig.url}/`,
 	description: siteConfig.description,
-	logo: `${siteConfig.url}/logo.png`,
+	logo: `${siteConfig.url}/logo-completo.png`,
 	image: [`${siteConfig.url}/huevos_portada.jpg`, `${siteConfig.url}/gallinas_portada.jpg`],
 	email,
 	telephone: "+34928781329",
