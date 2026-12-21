@@ -76,7 +76,7 @@ export default function GallinasPage() {
 			<PageHeader
 				eyebrow="Cría de gallinas ponedoras"
 				title="Gallinas"
-				image={{ src: "/gallinas_banner.jpg", alt: "Gallinas ponedoras de plumaje marrón en la granja" }}
+				image={{ src: "/gallinas-granja.jpg", alt: "Gallinas ponedoras de plumaje marrón junto a los bebederos de la nave" }}
 			>
 				<p>Más de 45 años criando nuestras propias gallinas, y más de 20 años criando para el resto del sector avícola.</p>
 			</PageHeader>
