@@ -3,6 +3,17 @@
 @source "../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}";
 @custom-variant dark (&:is(.dark *));
 
+/* Brand palette, taken from the logo. Orange is too light for text on white:
+   use it only for accents. */
+@theme {
+  --color-brand-green: #215732;
+  --color-brand-green-dark: #17402a;
+  --color-brand-red: #ba0c2f;
+  --color-brand-orange: #e87722;
+  --color-brand-ink: #2b332d;
+  --color-surface-peach: #fcebdd;
+}
+
 @layer base {
   main {
     overflow-wrap: anywhere;
@@ -12,5 +23,6 @@
   h2,
   h3 {
     font-family: var(--font-fraunces), Georgia, serif;
+    color: var(--color-brand-green);
   }
 }

@@ -51,3 +51,12 @@ export const subtitle = tv({
     fullWidth: true
   }
 });
+
+/** Centered page column. Add a max-w-* class next to it. */
+export const container = "mx-auto w-full px-6 sm:px-10";
+
+export const sectionTitle = "text-2xl lg:text-3xl font-bold tracking-tight text-balance";
+
+export const card = "rounded-2xl bg-white p-6 ring-1 ring-brand-green/10 shadow-sm";
+
+export const chip = "inline-flex items-center rounded-full bg-surface-peach px-3 py-1 text-sm font-semibold text-brand-green";

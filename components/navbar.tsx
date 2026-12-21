@@ -9,7 +9,6 @@ import {
 	NavbarMenuItem,
 } from "@heroui/navbar";
 import { Link } from "@heroui/link";
-import { Image } from "@heroui/image";
 import NextImage from "next/image";
 
 import { link as linkStyles } from "@heroui/theme";
@@ -29,19 +28,27 @@ export const Navbar = () => {
 		href === "/" ? pathname === "/" : pathname.startsWith(href);
 
 	return (
-		<NextUINavbar maxWidth="xl" position="sticky" isMenuOpen={isMenuOpen} onMenuOpenChange={setIsMenuOpen} className="bg-amber-100">
+		<NextUINavbar maxWidth="xl" height="5rem" position="sticky" isMenuOpen={isMenuOpen} onMenuOpenChange={setIsMenuOpen} className="bg-white border-b border-brand-green/15">
 			<NavbarContent className="basis-1/5 sm:basis-full" justify="start">
 				<NavbarBrand as="li" className="gap-3 max-w-fit">
-					<NextLink className="flex justify-start items-center gap-1" href="/">
-						<Image
-							as={NextImage}
+					<NextLink className="flex justify-start items-center gap-2.5" href="/">
+						<NextImage
 							unoptimized
-							radius="none"
-							width="200"
-							height="47"
+							priority
+							width={50}
+							height={64}
+							alt=""
+							src="/simbolo-huevo.webp"
+							className="h-12 min-[360px]:h-16 w-auto max-w-none shrink-0"
+						/>
+						<NextImage
+							unoptimized
+							priority
+							width={177}
+							height={64}
 							alt="Granja Avícola San Antonio"
-							src="/logo.png"
-							style={{ height: 'auto' }}
+							src="/logo-texto.webp"
+							className="h-12 min-[360px]:h-16 w-auto max-w-none shrink-0"
 						/>
 					</NextLink>
 				</NavbarBrand>
@@ -52,8 +59,8 @@ export const Navbar = () => {
 							<NextLink
 								className={clsx(
 									linkStyles({ color: "foreground" }),
-									"text-green-800 font-bold",
-									"aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+									"text-brand-green! font-bold",
+									"aria-[current=page]:underline aria-[current=page]:decoration-brand-orange aria-[current=page]:decoration-3 aria-[current=page]:underline-offset-8"
 								)}
 								aria-current={isActive(item.href) ? "page" : undefined}
 								href={item.href}
@@ -66,7 +73,7 @@ export const Navbar = () => {
 			</NavbarContent>
 
 			<NavbarContent className="lg:hidden basis-1 pl-4" justify="end">
-				<NavbarMenuToggle className="text-green-800" />
+				<NavbarMenuToggle className="text-brand-green" />
 			</NavbarContent>
 
 			<NavbarMenu>
@@ -74,7 +81,7 @@ export const Navbar = () => {
 					{siteConfig.navItems.map((item, index) => (
 						<NavbarMenuItem key={`${item}-${index}`} isActive={isActive(item.href)}>
 							<Link
-								className="text-green-800 aria-[current=page]:font-bold aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-4"
+								className="text-brand-green! aria-[current=page]:font-bold aria-[current=page]:underline aria-[current=page]:decoration-brand-orange aria-[current=page]:decoration-3 aria-[current=page]:underline-offset-4"
 								aria-current={isActive(item.href) ? "page" : undefined}
 								href={item.href}
 								size="lg"

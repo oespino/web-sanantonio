@@ -1,9 +1,9 @@
-import { subtitle, title } from "@/components/primitives";
-import { Image } from "@heroui/image";
-import { pageMetadata } from "@/config/metadata";
 import NextImage from "next/image";
 import Link from "next/link";
-
+import { pageMetadata } from "@/config/metadata";
+import { PageHeader } from "@/components/page-header";
+import { CtaBand } from "@/components/page-blocks";
+import { card, chip, container, sectionTitle } from "@/components/primitives";
 
 export const metadata = pageMetadata({
 	title: "Huevos frescos en Gran Canaria",
@@ -11,70 +11,76 @@ export const metadata = pageMetadata({
 	path: "/huevos/",
 });
 
-export default function HuevosPage() {
-    return (
-        <div className="text-green-800">
-            <Image
-                as={NextImage}
-                isZoomed
-                width={800}
-                height={216}
-                preload
-                src="/huevos_banner.jpg"
-                alt="Cestas de mimbre y cartones con huevos frescos"
-                style={{ height: 'auto' }}
-            >
-            </Image>
-            <p className="mt-6"></p>
-            <h1 className={title()}>Huevos</h1>
-            <p className="py-4">
-                En nuestra empresa disponemos de dos instalaciones ganaderas avícolas destinadas a la producción de huevos de gallinas. Los huevos son recogidos diariamente y envasados en distintos embalajes según la necesidad de nuestros clientes. Los huevos son vendidos siempre sin pasar por ningún tipo de refrigeración por lo que son de categoría A. Si quieres saber más sobre la categorización y etiquetado de los huevos en la Unión Europea <Link className="font-bold underline underline-offset-2" href="/etiquetado-huevos/">pulsa aquí</Link>.
-            </p>
-            <h2 className={subtitle({ class: "text-green-800 font-bold mt-6" })}>Bandejas</h2>
-            <div className="lg:flex lg:items-center lg:gap-10">
-                <div className="lg:w-1/2 flex justify-center lg:justify-start">
-                    <Image
-                        as={NextImage}
-                        isZoomed
-                        width={300}
-                        height={450}
-                        src="/huevos_bandeja.jpg"
-                        alt="Bandeja de cartón con huevos marrones"
-                        style={{ height: 'auto' }}
-                    />
-                </div>
-                <div className="lg:w-1/2">
-                    <p className="py-4">
-                        Esta presentación es la más utilizada para la hostelería por su comodidad para el almacenamiento. Con el fin de ser respetuosos con el medio ambiente trabajamos con bandejas de celulosa o de plástico (en este caso retornables para su reutilización).
-                    </p>
-                    <p className="py-4">
-                        Estas bandejas son fácilmente apilables permitiendo así hacer un uso eficiente del espacio de almacenamiento de las cocinas así como su transporte.
-                    </p>
-                    <p className="py-4">
-                        Las bandejas serán de 30 unidades para los huevos de tamaño S, M y L, o de 20 unidades para los de tamaño XL.
-                    </p>
-                </div>
+const formats = [
+	{
+		name: "Bandejas",
+		audience: "Hostelería",
+		image: { src: "/formato-bandeja.jpg", alt: "Bandeja de cartón con huevos morenos sobre una mesa de madera" },
+		facts: ["30 unidades: S, M y L", "20 unidades: XL"],
+		paragraphs: [
+			"Esta presentación es la más utilizada para la hostelería por su comodidad para el almacenamiento. Con el fin de ser respetuosos con el medio ambiente trabajamos con bandejas de celulosa o de plástico (en este caso retornables para su reutilización).",
+			"Estas bandejas son fácilmente apilables permitiendo así hacer un uso eficiente del espacio de almacenamiento de las cocinas así como su transporte.",
+			"Las bandejas serán de 30 unidades para los huevos de tamaño S, M y L, o de 20 unidades para los de tamaño XL.",
+		],
+	},
+	{
+		name: "Estuches",
+		audience: "Supermercados y tiendas",
+		image: { src: "/formato-estuche.jpg", alt: "Estuches de cartón de 6 huevos, abiertos y vistos desde arriba" },
+		facts: ["6 o 10 unidades", "Tamaño M"],
+		paragraphs: [
+			"Es el usado para supermercados y tiendas de alimentación en general. Su material está basado en celulosa y se presentan en formato de 6 unidades o de 10 unidades. Los huevos que empaquetamos en este tipo de embalaje es de tamaño M.",
+		],
+	},
+];
 
-            </div>
-            <h2 className={subtitle({ class: "text-green-800 font-bold mt-6" })}>Estuches</h2>
-            <div className="lg:flex lg:items-center lg:gap-10">
-                <div className="lg:w-1/2">
-                    <p className="py-4">
-                        Es el usado para supermercados y tiendas de alimentación en general. Su material está basado en celulosa y se presentan en formato de 6 unidades o de 10 unidades. Los huevos que empaquetamos en este tipo de embalaje es de tamaño M.
-                    </p>
-                </div>
-                <div className="lg:w-1/2 flex justify-center lg:justify-end">
-                    <Image
-                        as={NextImage}
-                        isZoomed
-                        width={300}
-                        height={450}
-                        src="/huevos_estuche.jpg"
-                        alt="Estuches de cartón con huevos, vistos desde arriba"
-                        style={{ height: 'auto' }}
-                    />
-                </div>
-            </div>
-        </div >
-    );
+export default function HuevosPage() {
+	return (
+		<>
+			<PageHeader
+				eyebrow="Huevos frescos de categoría A"
+				title="Huevos"
+				image={{ src: "/huevos-sombrero.jpg", alt: "Huevos morenos recién recogidos dentro de un sombrero de paja" }}
+			>
+				<p>
+					En nuestra empresa disponemos de dos instalaciones ganaderas avícolas destinadas a la producción de huevos de gallinas. Los huevos son recogidos diariamente y envasados en distintos embalajes según la necesidad de nuestros clientes.
+				</p>
+				<p>
+					Los huevos son vendidos siempre sin pasar por ningún tipo de refrigeración por lo que son de categoría A. Si quieres saber más sobre la categorización y etiquetado de los huevos en la Unión Europea <Link className="font-bold underline underline-offset-2" href="/etiquetado-huevos/">pulsa aquí</Link>.
+				</p>
+			</PageHeader>
+
+			<section className={`${container} max-w-6xl py-14 lg:py-20`}>
+				<h2 className={sectionTitle}>Formatos</h2>
+				<div className="mt-8 grid gap-8 lg:grid-cols-2">
+					{formats.map((format) => (
+						<article key={format.name} className={card}>
+							<div className="relative aspect-3/2 overflow-hidden rounded-xl">
+								<NextImage fill sizes="(min-width: 1024px) 480px, 100vw" src={format.image.src} alt={format.image.alt} className="object-cover" />
+							</div>
+							<div className="mt-6">
+								<p className="text-sm font-bold uppercase tracking-wider text-brand-red">{format.audience}</p>
+								<h3 className="mt-1 text-2xl font-bold">{format.name}</h3>
+								<ul className="mt-4 flex flex-wrap gap-2">
+									{format.facts.map((fact) => (
+										<li key={fact} className={chip}>{fact}</li>
+									))}
+								</ul>
+								<div className="mt-4 space-y-3 text-brand-ink">
+									{format.paragraphs.map((paragraph) => (
+										<p key={paragraph}>{paragraph}</p>
+									))}
+								</div>
+							</div>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<CtaBand
+				title="¿Necesitas huevos para tu negocio?"
+				text="Recogemos y repartimos nuestra producción diariamente por toda la isla."
+			/>
+		</>
+	);
 }
